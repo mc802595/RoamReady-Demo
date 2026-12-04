@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { cookies } from "next/headers"
 import { createClient } from "@/utils/supabase/server"
-import { logout } from "@/app/login/actions"
+import { signout } from "@/app/login/actions"
 // the server component reads the session from the cookies on every request.
 // The login and logout actions call revalidatePath('/', 'layout'), which makes this re-render, 
 // so the bar switches between Log In / Sign Up and Log Out without a manual refresh.
@@ -24,7 +24,7 @@ export default async function Navbar() {
         <Link href="/notifications">Notifications</Link>
 
         {user ? (
-          <form action={logout}>
+          <form action={signout}>
             <button type="submit" className="signup-button">
               Log Out
             </button>

@@ -24,7 +24,13 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export default function DailyItinerary() {
+type DailyItineraryProps = {
+  activities?: unknown[];
+};
+
+export default function DailyItinerary({
+  activities: _activities = [],
+}: DailyItineraryProps) {
   // Stores which calendar view the user is currently viewing.
   // The default view is "list".
   const [view, setView] = useState<View>("list");
