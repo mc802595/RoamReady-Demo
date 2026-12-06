@@ -61,7 +61,7 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <Link href="/signup" className="start-button">
+            <Link href="/itinerary" className="start-button">
               Start Planning
             </Link>
 
