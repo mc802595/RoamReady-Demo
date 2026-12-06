@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/utils/supabase/client";
 
 type Notification = {
   id: string;
@@ -14,6 +14,7 @@ type Notification = {
 };
 
 export default function NotificationsPage() {
+  const supabase = createClient();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [message, setMessage] = useState("Loading notifications...");

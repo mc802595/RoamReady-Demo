@@ -61,7 +61,7 @@ export async function signup(formData: FormData) {
     redirect('/signup?error=Missing email or password')
   }
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -74,6 +74,17 @@ export async function signup(formData: FormData) {
   if (error) {
     redirect(`/signup?error=${encodeURIComponent(error.message)}`)
   }
+
+  if (data.user) {
+  await supabase.from('notifications').insert({
+    user_id: data.user.id,
+    title: 'Welcome to RoamReady! ✈️',
+    message:
+      'Your next adventure starts here! Start planning your trip, discover new places, and make unforgettable memories.',
+    type: 'welcome',
+    is_read: false,
+  })
+}
 
   revalidatePath('/', 'layout')
   redirect('/')
