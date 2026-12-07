@@ -29,17 +29,17 @@ export default function hotelpage() {
             {/* Title */ }
             <section className = "hotel">
                 <div className = "hotel-title">
-                <form className = "form">
-                    <div className = "search">
-                        <span className= "search-icon material-symbols-outlined"> search </span>
-                        <input className = "search-input" type = "search" placeholder = "Search"/>
+                    <div className="form">
+                        <Link href="/hotel-list" className="search browse-all-link">
+                            <span className="search-icon material-symbols-outlined">search</span>
+                            <span>Browse All</span>
+                        </Link>
                     </div>
-                </form>
-                    { /* <h1 className = "roam"> RoamReady </h1> */}
+                    { /* <h1 className = "roam"> RoamReady </h1> */ }               
                     <Link href="/flights" className="flights-button">Flights</Link>
                     <Link href="/hotel" className="hotel-button">Hotel</Link>
                     { /* <button type = "button"> Flights </button>
-                      <button type = "button"> Hotel </button> */}
+                      <button type = "button"> Hotel </button> */ }
                 </div>          
 
 
@@ -90,15 +90,17 @@ export default function hotelpage() {
                                     <img src="/images/JapanHotel3.jpg" alt="Hotel 3" />
                                     <div className="recommendation-content">
                                         <h3>Hotel 3</h3>
-                                        <p>3 stars hotel</p>
+                                        <p>5 stars hotel</p>
                                         <Link href="">Explore Hotels →</Link>
                                     </div>
                                 </div>
                             </article>
 
 
-                        </section>
+                            </section>
+                        {/*
                         <button type = "button"> More Details </button>
+                        */} 
                         </div>
                     </article>
 
@@ -138,13 +140,15 @@ export default function hotelpage() {
                                     <img src="/images/JapanHotel3.jpg" alt="Hotel 3" />
                                     <div className="recommendation-content">
                                         <h3>Hotel 3</h3>
-                                        <p>3 stars hotel</p>
+                                        <p>5 stars hotel</p>
                                         <Link href="">Explore Hotels →</Link>
                                     </div>
                                 </div>
                             </article>
-                        </section>
+                            </section>
+                            {/*
                             <button type = "button"> More Details </button>
+                            */}
                         </div>
                     </article>
                 
@@ -185,13 +189,15 @@ export default function hotelpage() {
                                     <img src="/images/JapanHotel3.jpg" alt="Hotel 3" />
                                     <div className="recommendation-content">
                                         <h3>Hotel 3</h3>
-                                        <p>3 stars hotel</p>
+                                        <p>5 stars hotel</p>
                                         <Link href="">Explore Hotels →</Link>
                                     </div>
                                 </div>
                             </article>
                             </section>
+                            {/*
                             <button type = "button"> More Details </button>
+                            */}
                         </div>
                     </article>
 
@@ -231,25 +237,32 @@ export default function hotelpage() {
                                     <img src="/images/JapanHotel3.jpg" alt="Hotel 3" />
                                     <div className="recommendation-content">
                                         <h3>Hotel 3</h3>
-                                        <p>3 stars hotel</p>
+                                        <p>5 stars hotel</p>
                                         <Link href="">Explore Hotels →</Link>
                                     </div>
                                 </div>
                             </article>
                             </section>
+                           {/*
                             <button type = "button"> More Details </button>
+                            */}
                         </div>
                     </article>
                 </div>
             </section>
+            <div className="hotel-itinerary-action">
+                <Link href="/itinerary" className="hotel-itinerary-link">
+                    Itinerary <span aria-hidden="true">→</span>
+                </Link>
+            </div>
 
 
             {/* footer */ }
             <footer className="footer">
                 <p>Copyright 2026 RoamReady. All rights reserved.</p>
                 <div className="footer-links">
-                    <Link href="/about">About</Link>
-                    <Link href="/features">Features</Link>
+                    {/* <Link href="/about">About</Link>
+                    <Link href="/features">Features</Link> */}
                 </div>
             </footer>
         </main>
