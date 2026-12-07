@@ -477,7 +477,7 @@
 }
 
 /* 7. Map */
-.daily-route {
+/* .daily-route {
   padding: 16px;
 }
 
@@ -491,6 +491,20 @@
   height: 240px;
   object-fit: cover;
   border-radius: 8px;
+} */
+
+/*create @media for different screen sizes*/
+
+/* ADDED: smaller calendar cells on narrow screens */
+@media (max-width: 700px) {
+  .calendar-cell {
+    min-height: 64px;
+    padding: 4px;
+  }
+
+  .calendar-event {
+    font-size: 10px;
+  }
 }
 
 /*create @media for different screen sizes*/
