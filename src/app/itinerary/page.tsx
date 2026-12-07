@@ -223,14 +223,13 @@ export default async function ItineraryPage() {
                     <h2>Daily route - May 12</h2>
                     <img className="route-map" src="/images/tokyo-map.jpg"/>
                 </section> */}
-                
-                <div className="itinerary-back-to-hotel">
-                <Link href="/hotel" className="itinerary-back-to-hotel-link">
-                    <span aria-hidden="true">←</span> Back to Hotels
-                </Link>
-                </div>
-                
+        
             </aside>
+        </div>
+        <div className="itinerary-back-to-hotel">
+            <Link href="/hotel" className="itinerary-back-to-hotel-link">
+                <span aria-hidden="true">←</span> Back to Hotels
+            </Link>
         </div>
         </main>
     );
