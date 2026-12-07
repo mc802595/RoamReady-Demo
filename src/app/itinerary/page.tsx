@@ -17,12 +17,26 @@
     The preview uses a fixed schedule, so it requires no sorting  algorithm. The three activities are written directly in JSX in the order they appear on the page: 9:00 AM, noon, and 3:00 PM.
 */
 
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import "./itinerary.css";
 import DailyItinerary from "./DailyItinerary"; //added for calendar
 import { activities } from "./activities"; //added for calendar
 
-export default function ItineraryPage() {
+export default async function ItineraryPage() {
+    const cookieStore = await cookies();
+    const supabase = createClient(cookieStore);
+
+    const {
+        data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+        redirect("/login?next=/itinerary");
+    }
+
     return (
         <main className="itinerary-page">
         {/*Trip Heading and hero image*/}

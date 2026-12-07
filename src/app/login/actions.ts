@@ -61,7 +61,7 @@ export async function signup(formData: FormData) {
     redirect('/signup?error=Missing email or password')
   }
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -72,8 +72,36 @@ export async function signup(formData: FormData) {
   })
 
   if (error) {
-    redirect(`/signup?error=${encodeURIComponent(error.message)}`)
+  const errorMessage = error.message.toLowerCase().includes("already registered")
+    ? "An account with this email already exists."
+    : error.message
+
+  redirect(`/signup?error=${encodeURIComponent(errorMessage)}`)
+}
+ if (data.user?.identities?.length === 0) {
+  redirect(
+    `/signup?error=${encodeURIComponent(
+      "An account with this email already exists."
+    )}`
+  )
+}
+
+  if (data.user) {
+  const { error: notificationError } = await supabase
+    .from("notifications")
+    .insert({
+      user_id: data.user.id,
+      title: "Welcome to RoamReady! ✈️",
+      message:
+        "Your next adventure starts here! Start planning your trip, discover new places, and make unforgettable memories.",
+      type: "welcome",
+      is_read: false,
+    })
+
+  if (notificationError) {
+    console.error("Welcome notification error:", notificationError.message)
   }
+}
 
   revalidatePath('/', 'layout')
   redirect('/')
